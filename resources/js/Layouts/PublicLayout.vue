@@ -15,7 +15,6 @@ const links = [
     ['/tentang-saya', 'Tentang Saya'],
     ['/testimoni', 'Testimoni'],
     ['/kerja-konkrit', 'Kerja Konkrit'],
-    ['/gagasan', 'Gagasan'],
     ['/jadwal-kegiatan', 'Jadwal Kegiatan'],
 ];
 
@@ -118,7 +117,7 @@ function isActive(url) {
                         {{ siteProfile.tagline }}
                     </p>
                     <p class="site-footer-desc">
-                        Ruang informasi resmi, dokumentasi kerja konkrit, gagasan, dan kanal aspirasi masyarakat.
+                        Ruang informasi resmi, dokumentasi kerja konkrit, jadwal kegiatan, dan kanal aspirasi masyarakat.
                     </p>
                     <Link href="/aspirasi" class="btn btn-pill-navy small" style="margin-top: 18px;">
                         <MessagesSquare />

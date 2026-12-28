@@ -148,8 +148,8 @@ const bioSnippet = computed(() => {
             </div>
         </section>
 
-        <!-- 4. Ringkasan Gagasan -->
-        <section class="section mist" v-reveal>
+        <!-- 4. Ringkasan Gagasan (disembunyikan sementara) -->
+        <section v-if="false" class="section mist" v-reveal>
             <div class="wrap">
                 <div class="section-head">
                     <div>
@@ -203,18 +203,20 @@ const bioSnippet = computed(() => {
         </section>
 
         <!-- 5. Ringkasan Jadwal Kegiatan -->
-        <section class="section wrap" v-reveal>
-            <div class="section-head">
-                <div>
-                    <div class="eyebrow">Jadwal Kegiatan</div>
-                    <h2>Agenda <em>Terdekat</em></h2>
+        <section class="section mist" v-reveal>
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Jadwal Kegiatan</div>
+                        <h2>Agenda <em>Terdekat</em></h2>
+                    </div>
+                    <Link class="btn secondary small" href="/jadwal-kegiatan">
+                        <CalendarDays />
+                        Semua Jadwal
+                    </Link>
                 </div>
-                <Link class="btn secondary small" href="/jadwal-kegiatan">
-                    <CalendarDays />
-                    Semua Jadwal
-                </Link>
+                <Agenda :schedules="upcomingSchedules" compact />
             </div>
-            <Agenda :schedules="upcomingSchedules" compact />
         </section>
 
         <!-- Video Profil (Opsional dari Filament) -->
