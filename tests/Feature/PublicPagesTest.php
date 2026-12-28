@@ -74,10 +74,10 @@ class PublicPagesTest extends TestCase
         $this->get('/tentang-saya')->assertOk();
         $this->get('/testimoni')->assertOk();
         $this->get('/kerja-konkrit')->assertOk();
-        $this->get('/kerja-konkrit/' . $published->slug)->assertOk();
+        $this->get('/kerja-konkrit/'.$published->slug)->assertOk();
         $this->get('/kerja-konkrit/draft-program')->assertNotFound();
         $this->get('/gagasan')->assertOk();
-        $this->get('/gagasan/' . $gagasan->slug)->assertOk();
+        $this->get('/gagasan/'.$gagasan->slug)->assertOk();
         $this->get('/gagasan/draft-gagasan')->assertNotFound();
         $this->get('/jadwal-kegiatan')->assertOk();
         $this->get('/aspirasi')->assertOk();

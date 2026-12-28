@@ -35,7 +35,7 @@ class GagasanResource extends Resource
 {
     protected static ?string $model = Gagasan::class;
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedLightBulb;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLightBulb;
 
     protected static ?string $navigationLabel = 'Gagasan';
 
@@ -43,7 +43,7 @@ class GagasanResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Gagasan';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Konten Website';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Website';
 
     protected static ?int $navigationSort = 3;
 

@@ -21,13 +21,13 @@ use UnitEnum;
 
 class ManageProfile extends Page
 {
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedUserCircle;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserCircle;
 
     protected static ?string $navigationLabel = 'Profil & Beranda';
 
     protected static ?string $title = 'Pengaturan Profil & Beranda';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Konten Website';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Website';
 
     protected static ?int $navigationSort = 1;
 

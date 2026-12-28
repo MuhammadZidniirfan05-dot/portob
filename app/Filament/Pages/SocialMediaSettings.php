@@ -14,13 +14,13 @@ use UnitEnum;
 
 class SocialMediaSettings extends Page
 {
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedShare;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShare;
 
     protected static ?string $navigationLabel = 'Tautkan Medsos';
 
     protected static ?string $title = 'Tautkan Media Sosial (Meta)';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Pengaturan';
+    protected static string|UnitEnum|null $navigationGroup = 'Pengaturan';
 
     protected static ?int $navigationSort = 10;
 

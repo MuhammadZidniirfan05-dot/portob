@@ -39,7 +39,7 @@ class WebpImageService
         try {
             $image = $this->resizeIfNeeded($image, $maxWidth);
 
-            $filename = trim($directory, '/') . '/' . Str::ulid() . '.webp';
+            $filename = trim($directory, '/').'/'.Str::ulid().'.webp';
 
             ob_start();
             $encoded = imagewebp($image, null, $quality);
@@ -93,7 +93,7 @@ class WebpImageService
 
             $directory = trim(dirname($relativePath), '.');
             $baseName = pathinfo($relativePath, PATHINFO_FILENAME);
-            $newPath = ($directory !== '' ? $directory . '/' : '') . $baseName . '.webp';
+            $newPath = ($directory !== '' ? $directory.'/' : '').$baseName.'.webp';
 
             ob_start();
             $encoded = imagewebp($image, null, $quality);

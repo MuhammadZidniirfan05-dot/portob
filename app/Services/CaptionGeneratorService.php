@@ -60,7 +60,7 @@ class CaptionGeneratorService
         if (filled($category)) {
             $tag = preg_replace('/[^A-Za-z0-9]/', '', Str::studly($category));
             if ($tag !== '') {
-                $hashtags[] = '#' . $tag;
+                $hashtags[] = '#'.$tag;
             }
         }
 
@@ -97,9 +97,9 @@ class CaptionGeneratorService
             '- Kembalikan hanya teks caption tanpa pembukaan/penutup tambahan.',
             '',
             "Judul: {$title}",
-            'Kategori: ' . ($category ?: 'Program Kerja'),
-            'Ringkasan: ' . ($summary ?: '-'),
-            'Isi: ' . ($plainContent ?: '-'),
+            'Kategori: '.($category ?: 'Program Kerja'),
+            'Ringkasan: '.($summary ?: '-'),
+            'Isi: '.($plainContent ?: '-'),
         ]);
 
         $url = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}";

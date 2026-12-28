@@ -68,7 +68,7 @@ class SocialMediaImageService
             }
 
             $baseName = pathinfo($relativePath, PATHINFO_FILENAME);
-            $jpegPath = 'social-media/' . $baseName . '.jpg';
+            $jpegPath = 'social-media/'.$baseName.'.jpg';
 
             $storage->put($jpegPath, $jpegBinary);
 
@@ -86,6 +86,6 @@ class SocialMediaImageService
             return $url;
         }
 
-        return rtrim((string) config('app.url'), '/') . '/' . ltrim($url, '/');
+        return rtrim((string) config('app.url'), '/').'/'.ltrim($url, '/');
     }
 }

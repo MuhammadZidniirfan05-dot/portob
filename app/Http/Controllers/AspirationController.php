@@ -33,7 +33,7 @@ class AspirationController extends Controller
         $validated = $request->validate([
             'sender_name' => ['required', 'string', 'max:120'],
             'contact' => ['required', 'string', 'max:120'],
-            'category' => ['required', 'string', 'in:' . implode(',', self::CATEGORIES)],
+            'category' => ['required', 'string', 'in:'.implode(',', self::CATEGORIES)],
             'subject' => ['required', 'string', 'max:180'],
             'message' => ['required', 'string', 'min:10', 'max:3000'],
             'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:2048'],

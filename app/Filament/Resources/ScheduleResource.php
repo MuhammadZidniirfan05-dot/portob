@@ -31,7 +31,7 @@ class ScheduleResource extends Resource
 {
     protected static ?string $model = Schedule::class;
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedCalendarDays;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
     protected static ?string $navigationLabel = 'Jadwal Kegiatan';
 
@@ -39,7 +39,7 @@ class ScheduleResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Jadwal Kegiatan';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Konten Website';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Website';
 
     protected static ?int $navigationSort = 4;
 

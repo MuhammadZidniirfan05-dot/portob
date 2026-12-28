@@ -31,7 +31,7 @@ class TestimonialResource extends Resource
 {
     protected static ?string $model = Testimonial::class;
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedChatBubbleBottomCenterText;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleBottomCenterText;
 
     protected static ?string $navigationLabel = 'Testimoni';
 
@@ -39,7 +39,7 @@ class TestimonialResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Testimoni';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Konten Website';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Website';
 
     protected static ?int $navigationSort = 3;
 

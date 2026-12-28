@@ -29,7 +29,7 @@ class MetaApiClient
 
     public function baseUrl(): string
     {
-        return 'https://graph.facebook.com/' . $this->graphVersion();
+        return 'https://graph.facebook.com/'.$this->graphVersion();
     }
 
     public function redirectUri(): string
@@ -51,7 +51,7 @@ class MetaApiClient
             'response_type' => 'code',
         ]);
 
-        return 'https://www.facebook.com/' . $this->graphVersion() . '/dialog/oauth?' . $query;
+        return 'https://www.facebook.com/'.$this->graphVersion().'/dialog/oauth?'.$query;
     }
 
     /**
@@ -60,7 +60,7 @@ class MetaApiClient
     public function exchangeCodeForToken(string $code): array
     {
         return $this->handleResponse(
-            Http::timeout(20)->get($this->baseUrl() . '/oauth/access_token', [
+            Http::timeout(20)->get($this->baseUrl().'/oauth/access_token', [
                 'client_id' => config('services.meta.app_id'),
                 'client_secret' => config('services.meta.app_secret'),
                 'redirect_uri' => $this->redirectUri(),
@@ -75,7 +75,7 @@ class MetaApiClient
     public function exchangeForLongLivedToken(string $shortLivedToken): array
     {
         return $this->handleResponse(
-            Http::timeout(20)->get($this->baseUrl() . '/oauth/access_token', [
+            Http::timeout(20)->get($this->baseUrl().'/oauth/access_token', [
                 'grant_type' => 'fb_exchange_token',
                 'client_id' => config('services.meta.app_id'),
                 'client_secret' => config('services.meta.app_secret'),
@@ -104,7 +104,7 @@ class MetaApiClient
      */
     public function get(string $endpoint, array $query, string $accessToken): array
     {
-        $url = $this->baseUrl() . '/' . ltrim($endpoint, '/');
+        $url = $this->baseUrl().'/'.ltrim($endpoint, '/');
 
         return $this->handleResponse(
             Http::timeout(25)->get($url, array_merge($query, [
@@ -119,7 +119,7 @@ class MetaApiClient
      */
     public function post(string $endpoint, array $payload, string $accessToken): array
     {
-        $url = $this->baseUrl() . '/' . ltrim($endpoint, '/');
+        $url = $this->baseUrl().'/'.ltrim($endpoint, '/');
 
         return $this->handleResponse(
             Http::timeout(30)->asForm()->post($url, array_merge($payload, [

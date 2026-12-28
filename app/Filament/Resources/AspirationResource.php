@@ -27,7 +27,7 @@ class AspirationResource extends Resource
 {
     protected static ?string $model = Aspiration::class;
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedInboxArrowDown;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedInboxArrowDown;
 
     protected static ?string $navigationLabel = 'Kotak Masuk Aspirasi';
 
@@ -35,7 +35,7 @@ class AspirationResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Kotak Masuk Aspirasi';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Interaksi Publik';
+    protected static string|UnitEnum|null $navigationGroup = 'Interaksi Publik';
 
     protected static ?int $navigationSort = 1;
 
@@ -48,7 +48,7 @@ class AspirationResource extends Resource
         return $count > 0 ? (string) $count : null;
     }
 
-    public static function getNavigationBadgeColor(): string | array | null
+    public static function getNavigationBadgeColor(): string|array|null
     {
         return 'warning';
     }

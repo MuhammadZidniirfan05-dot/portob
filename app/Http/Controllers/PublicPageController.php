@@ -8,7 +8,6 @@ use App\Models\Profile;
 use App\Models\Schedule;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -318,7 +317,7 @@ class PublicPageController extends Controller
             return $path;
         }
 
-        return '/storage/' . ltrim($path, '/');
+        return '/storage/'.ltrim($path, '/');
     }
 
     private function normalizeYoutubeEmbedUrl(?string $url): ?string
@@ -328,7 +327,7 @@ class PublicPageController extends Controller
         }
 
         if (preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/', $url, $matches)) {
-            return 'https://www.youtube.com/embed/' . $matches[1];
+            return 'https://www.youtube.com/embed/'.$matches[1];
         }
 
         return $url;

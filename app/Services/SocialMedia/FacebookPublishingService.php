@@ -46,7 +46,7 @@ class FacebookPublishingService
 
         return [
             'external_post_id' => $postId,
-            'permalink' => 'https://www.facebook.com/' . $postId,
+            'permalink' => 'https://www.facebook.com/'.$postId,
         ];
     }
 }

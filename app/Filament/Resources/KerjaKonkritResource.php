@@ -40,7 +40,7 @@ class KerjaKonkritResource extends Resource
 {
     protected static ?string $model = KerjaKonkrit::class;
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedBriefcase;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBriefcase;
 
     protected static ?string $navigationLabel = 'Kerja Konkrit';
 
@@ -48,7 +48,7 @@ class KerjaKonkritResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Kerja Konkrit';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Konten Website';
+    protected static string|UnitEnum|null $navigationGroup = 'Konten Website';
 
     protected static ?int $navigationSort = 2;
 

@@ -77,7 +77,7 @@ class PublishingMediaService
                     'platform' => $platform,
                     'caption' => $caption,
                     'status' => SocialMediaPost::STATUS_FAILED,
-                    'error_message' => 'Akun ' . ucfirst($platform) . ' aktif belum ditautkan. Hubungkan akun melalui menu Tautkan Medsos.',
+                    'error_message' => 'Akun '.ucfirst($platform).' aktif belum ditautkan. Hubungkan akun melalui menu Tautkan Medsos.',
                 ]);
 
                 continue;
@@ -141,7 +141,7 @@ class PublishingMediaService
             $account = $post->socialMediaAccount;
 
             if (! $account || ! $account->is_active) {
-                throw new RuntimeException('Akun ' . ucfirst($post->platform) . ' aktif tidak ditemukan atau sudah dinonaktifkan.');
+                throw new RuntimeException('Akun '.ucfirst($post->platform).' aktif tidak ditemukan atau sudah dinonaktifkan.');
             }
 
             $kerjaKonkrit = $post->kerjaKonkrit;
