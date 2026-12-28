@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
-import { MessagesSquare, Menu, X, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-vue-next';
+import { MessagesSquare, Menu, X, Mail, Phone, MapPin } from 'lucide-vue-next';
 
 const page = usePage();
 const open = ref(false);
@@ -152,12 +152,6 @@ function isActive(url) {
                         <li v-if="siteProfile.contact_phone">
                             <Phone />
                             <span>{{ siteProfile.contact_phone }}</span>
-                        </li>
-                        <li class="site-footer-admin">
-                            <a href="/admin">
-                                <span>Panel Admin</span>
-                                <ArrowUpRight />
-                            </a>
                         </li>
                     </ul>
                 </div>
