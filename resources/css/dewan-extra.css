@@ -1,0 +1,422 @@
+.hero .eyebrow b {
+  height: 12px;
+  width: 1px;
+  background: #82a2c7;
+}
+.demo {
+  position: absolute;
+  right: 0;
+  bottom: 17px;
+  padding: 4px 12px;
+  color: #354866;
+  background: #ffffffe0;
+  font-size: 0.75rem;
+  font-weight: 550;
+  border-radius: 50px;
+}
+.hero .portrait {
+  right: 7%;
+}
+.hero .tagline {
+  font-size: clamp(2.15rem, 3.5vw, 3.45rem);
+}
+.issues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.issue {
+  position: relative;
+  min-height: 195px;
+  aspect-ratio: 1.54;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #fff;
+  text-align: left;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+}
+.issue img,
+.issue:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+  z-index: -2;
+  object-position: 66% center;
+}
+.issue:before {
+  content: '';
+  background: linear-gradient(180deg, transparent 23%, #101e3d2a 47%, #0a1939ef 100%);
+  z-index: -1;
+}
+.issue span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 22px;
+  width: 100%;
+  font: 700 clamp(1.14rem, 1.6vw, 1.45rem) / 1.25 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.issue i,
+.close {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  flex: none;
+  background: #ffffff26;
+  border: 1px solid #ffffff90;
+  font-size: 1rem;
+  backdrop-filter: blur(14px);
+}
+.issue:hover {
+  transform: translateY(-2px);
+}
+.issue:hover i,
+.issue:focus-visible i,
+.close {
+  background: white;
+  color: var(--navy);
+}
+.issue:hover img {
+  transform: scale(1.03);
+}
+.fieldwork {
+  border-top: 1px solid var(--line);
+}
+body:has(.issue-panel[open]) {
+  overflow: hidden;
+}
+.issue-panel {
+  position: fixed;
+  width: min(92vw, 625px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  margin: auto;
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+}
+.issue-panel::backdrop {
+  background: #0b1939ac;
+  backdrop-filter: blur(5px);
+}
+.issue-panel img {
+  width: 100%;
+  height: clamp(110px, 20vh, 200px);
+  object-fit: cover;
+}
+.issue-panel .close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+.issue-body {
+  padding: 28px 34px 34px;
+}
+.issue-body h2 {
+  font-size: 2rem;
+}
+.issue-body h3 {
+  font-size: 1.15rem;
+  margin-top: 20px;
+}
+.issue-body p {
+  margin-top: 8px;
+  line-height: 1.62;
+}
+.issue-body a {
+  margin-top: 24px;
+}
+.mandate {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 7%;
+  padding-block: 64px;
+}
+.accountability {
+  background: var(--navy);
+  color: white;
+}
+.accountability .eyebrow,
+.accountability h2,
+.accountability em,
+.mandate a {
+  color: #fff;
+}
+.accountability .eyebrow:before {
+  background: var(--color-brand-sky);
+}
+.mandate p {
+  margin-top: 16px;
+  color: #dee9fc;
+}
+.mandate a {
+  display: inline-block;
+  font-size: 0.9rem;
+  margin-top: 19px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.questions details {
+  border-bottom: 1px solid #ffffff42;
+  padding: 20px 0;
+}
+.questions details:first-child {
+  padding-top: 0;
+}
+.questions summary,
+.handling summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+.questions details[open] svg {
+  transform: rotate(45deg);
+}
+.handling {
+  margin: 0 0 24px;
+  color: var(--blue);
+}
+.handling summary {
+  justify-content: flex-start;
+  font-size: 0.95rem;
+}
+.handling summary:before {
+  content: '+';
+  font-size: 1.25rem;
+}
+.handling[open] summary:before {
+  content: '−';
+}
+.handling p {
+  margin-top: 8px;
+}
+.record,
+.article-feedback {
+  max-width: 720px;
+  margin: 0 auto 30px;
+}
+.record {
+  padding: 24px 28px;
+  background: var(--color-brand-mist);
+  border-radius: 20px;
+}
+.record dl > div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+  padding-block: 11px;
+}
+.record dt {
+  margin-bottom: 0;
+}
+.record dl > div:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.article-feedback {
+  margin-top: 34px;
+}
+.bio .role-note {
+  color: var(--blue);
+  font-weight: 600;
+}
+@media (max-width: 1100px) {
+  .hero .portrait {
+    right: 3%;
+  }
+  .issue span {
+    padding: 16px;
+  }
+  .issue i {
+    width: 33px;
+    height: 33px;
+  }
+  .issues {
+    gap: 14px;
+  }
+  .footbar nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 940px) {
+  .hero .portrait {
+    right: 0;
+  }
+  .hero .tagline {
+    font-size: 4.1vw;
+  }
+  .issue {
+    aspect-ratio: auto;
+  }
+  .issue span {
+    padding: 14px;
+    font-size: 1.1rem;
+  }
+  .demo {
+    bottom: 10px;
+    font-size: 0.72rem;
+  }
+  .mandate {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 45px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-copy .eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+  .hero-copy .eyebrow:after,
+  .hero-copy .eyebrow:before {
+    display: none;
+  }
+  .hero .tagline {
+    font-size: clamp(1.85rem, 7.6vw, 2.6rem);
+  }
+  .issues {
+    grid-template-columns: 1fr;
+  }
+  .issue {
+    aspect-ratio: 2.25;
+    width: 100%;
+    min-height: 155px;
+  }
+  .issue span {
+    padding: 18px;
+    font-size: 1.28rem;
+  }
+  .demo {
+    right: -2%;
+    bottom: 40px;
+  }
+  .issue-body {
+    padding: 22px;
+  }
+  .issue-body h2 {
+    font-size: 1.65rem;
+  }
+  .record dl > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .record {
+    padding: 20px;
+  }
+  .priorities .section-head h2 {
+    font-size: clamp(1.65rem, 5.7vw, 2rem);
+  }
+  .priorities .section-head {
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+}
+@media (max-width: 420px) {
+  .hero-copy .eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 0.09em;
+    gap: 7px;
+  }
+  .priorities .section-head h2 {
+    font-size: 1.56rem;
+  }
+  .priorities .small {
+    padding-inline: 9px;
+    min-height: 34px;
+  }
+}
+
+/* Nuansa Jawa Tengah 4-Landmark Showcase */
+.jateng-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.jateng-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #fff;
+  border: 1px solid rgba(107, 167, 232, 0.25);
+  box-shadow: 0 18px 40px -16px rgba(16, 30, 61, 0.35);
+}
+.jateng-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.45s ease;
+}
+.jateng-card:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(24, 43, 84, 0.08) 18%, rgba(24, 43, 84, 0.55) 60%, rgba(16, 30, 61, 0.94) 100%);
+}
+.jateng-card:hover img {
+  transform: scale(1.05);
+}
+.jateng-region {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(107, 167, 232, 0.24);
+  border: 1px solid rgba(107, 167, 232, 0.55);
+  color: #e4f0fd;
+  backdrop-filter: blur(8px);
+  margin-bottom: 10px;
+}
+.jateng-card h3 {
+  color: #ffffff;
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+.jateng-card p {
+  color: #d6e6fa;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+@media (max-width: 1050px) {
+  .jateng-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jateng-card {
+    aspect-ratio: 16 / 11;
+  }
+}
+@media (max-width: 620px) {
+  .jateng-grid {
+    grid-template-columns: 1fr;
+  }
+}

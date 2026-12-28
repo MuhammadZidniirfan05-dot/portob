@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="crest-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17325F" />
+      <stop offset="100%" stop-color="#0B1933" />
+    </linearGradient>
+    <linearGradient id="crest-gold" x1="12" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0C76E" />
+      <stop offset="100%" stop-color="#C68B28" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Midnight Navy Crest with Hairline Heritage Gold Frame -->
+  <rect width="64" height="64" rx="16" fill="url(#crest-bg)" />
+  <rect x="3.25" y="3.25" width="57.5" height="57.5" rx="13" stroke="url(#crest-gold)" stroke-opacity="0.55" stroke-width="1.5" />
+
+  <!-- Architectural Geometric 'B' (Crisp White with chamfered top-left) -->
+  <path
+    fill="#FFFFFF"
+    fill-rule="evenodd"
+    d="M14.5 16H24.8C29.7 16 32.8 18.7 32.8 23.1C32.8 26.1 31.3 28.3 28.7 29.5C32.1 30.7 34 33.5 34 37.3C34 42.6 30.1 46.4 24.4 46.4H11.5V19L14.5 16ZM18 21.8V27.2H23.7C25.6 27.2 26.7 26.1 26.7 24.5C26.7 22.9 25.6 21.8 23.7 21.8H18ZM18 32.6V40.6H24.2C26.4 40.6 27.7 39.3 27.7 36.6C27.7 34 26.4 32.6 24.2 32.6H18Z"
+  />
+
+  <!-- Heritage Gold geometric accent wedge inside lower B -->
+  <path
+    fill="url(#crest-gold)"
+    d="M19.6 39.2L24.1 34H25.7C26.2 34.8 26.4 35.6 26.4 36.6C26.4 38.2 25.4 39.2 23.8 39.2H19.6Z"
+  />
+
+  <!-- Dynamic 'S' Monogram (Crisp White) -->
+  <path
+    fill="#FFFFFF"
+    d="M52.5 23.8C51.1 19 47.4 16 42.1 16C35.9 16 31.7 19.6 31.7 24.7C31.7 29.3 34.9 32 40.5 33.4L43.8 34.2C46.8 34.9 48 35.9 48 37.6C48 39.7 46 41 42.8 41C39.6 41 37.5 39.6 36.6 37.2L31 39.1C32.6 43.9 36.9 46.6 42.9 46.6C49.8 46.6 54.4 42.8 54.4 37.3C54.4 32.4 51.2 29.7 45.5 28.3L42.1 27.5C39.3 26.8 38.2 25.9 38.2 24.3C38.2 22.4 39.9 21.3 42.5 21.3C45.1 21.3 46.8 22.5 47.5 24.8L52.5 23.8Z"
+  />
+
+  <!-- Heritage Gold Crest Highlight on Upper S Arc -->
+  <path
+    fill="url(#crest-gold)"
+    d="M42.1 16C47.4 16 51.1 19 52.5 23.8L47.5 24.8C46.8 22.5 45.1 21.3 42.5 21.3C41.1 21.3 39.9 21.7 39.1 22.4L35.7 17.9C37.5 16.6 39.7 16 42.1 16Z"
+  />
+
+  <!-- Subtle Gold Foundation Line -->
+  <rect x="11.5" y="50" width="41" height="2.4" rx="1.2" fill="url(#crest-gold)" opacity="0.85" />
+</svg>
