@@ -57,6 +57,9 @@ jobs:
             git reset --hard origin/main
             COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction
             php artisan migrate --force
+            mkdir -p storage/app/public/profiles storage/app/public/testimonials
+            cp -rn database/seeders/media/* storage/app/public/ || true
+            php artisan db:seed --class=SyncMediaSeeder --force
             php artisan storage:link || true
             php artisan filament:assets
           "

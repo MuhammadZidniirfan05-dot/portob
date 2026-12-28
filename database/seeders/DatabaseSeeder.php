@@ -37,6 +37,8 @@ class DatabaseSeeder extends Seeder
                 'full_name' => 'Bambang Supradono',
                 'tagline' => 'Bekerja Nyata untuk Masyarakat',
                 'hero_summary' => 'Mewujudkan pelayanan publik yang transparan, responsif, dan berpihak pada kebutuhan warga melalui program kerja konkrit.',
+                'hero_image_path' => 'profiles/bambang-supradono-hero.webp',
+                'profile_photo_path' => 'profiles/bambang-supradono-profile.webp',
                 'biography' => '<p>Bambang Supradono berkomitmen menghadirkan ruang kolaborasi yang terbuka antara masyarakat, pelaku usaha lokal, dan pemangku kepentingan di Jawa Tengah melalui kerja konkrit yang transparan dan berkelanjutan.</p>',
                 'vision' => 'Terwujudnya masyarakat yang maju, sejahtera, dan berdaya saing.',
                 'missions' => [
