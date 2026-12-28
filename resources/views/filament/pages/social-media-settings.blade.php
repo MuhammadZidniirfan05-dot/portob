@@ -37,6 +37,21 @@
         </div>
 
         <x-filament::section>
+            <x-slot name="heading">Panduan Penautan Mandiri (Privasi Terjaga)</x-slot>
+            <x-slot name="description">
+                Anda tidak perlu memberikan email atau password Facebook/Instagram kepada siapa pun. Proses login dilakukan langsung di halaman resmi Meta (OAuth 2.0).
+            </x-slot>
+            <ol class="list-decimal list-inside space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
+                <li>Pastikan akun Instagram sudah diubah ke <strong>Akun Profesional (Bisnis/Kreator)</strong> dan tertaut ke <strong>Facebook Page</strong> Anda.</li>
+                <li>Klik tombol <strong>Hubungkan Facebook &amp; Instagram</strong> di pojok kanan atas dari perangkat Anda sendiri.</li>
+                <li>Login di halaman resmi <strong>facebook.com</strong>, pilih Facebook Page &amp; Instagram yang ingin digunakan, lalu klik <strong>Izinkan</strong>.</li>
+            </ol>
+            <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
+                Sistem hanya menyimpan <em>Access Token</em> terenkripsi (bukan kata sandi) dan Anda dapat memutus koneksi kapan saja lewat tombol <strong>Putuskan</strong> di bawah atau dari pengaturan <em>Business Integrations</em> Facebook.
+            </p>
+        </x-filament::section>
+
+        <x-filament::section>
             <x-slot name="heading">Akun Media Sosial Tertaut</x-slot>
             <x-slot name="description">
                 Token akses disimpan terenkripsi di database. Klik "Hubungkan Facebook &amp; Instagram" di kanan atas untuk menautkan atau memperbarui token.
