@@ -260,19 +260,39 @@ em,
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
+  .site-header {
+    padding: 10px 0;
+  }
+  .site-header-inner {
+    gap: 8px;
+  }
+  .site-brand {
+    padding: 5px 12px 5px 8px;
+    gap: 7px;
+  }
+  .site-brand-mark {
+    height: 28px;
+  }
   .site-brand-name {
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 0.84rem;
+    max-width: none;
+    white-space: nowrap;
+  }
+  .site-header-actions {
+    gap: 6px;
   }
   .site-cta {
-    padding: 0 14px;
-    min-height: 38px;
-    font-size: 0.82rem;
+    padding: 0 11px;
+    min-height: 36px;
+    font-size: 0.78rem;
   }
   .site-cta svg {
     display: none;
+  }
+  .site-toggle {
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -429,23 +449,76 @@ em,
 }
 
 @media (max-width: 760px) {
+  .hero {
+    padding-top: 84px;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+    padding-bottom: 0;
+  }
+  .hero-copy {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 0;
+  }
+  .hero h1 {
+    font-size: clamp(2.25rem, 10.5vw, 3rem);
+    line-height: 1.05;
+  }
+  .hero .tagline {
+    font-size: clamp(1.28rem, 5.5vw, 1.58rem);
+    margin-top: 8px;
+  }
+  .hero p {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    margin: 12px auto 0;
+    max-width: 340px;
+  }
+  .hero .actions {
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .hero .actions .btn {
+    padding: 0 18px;
+    min-height: 44px;
+    font-size: 0.86rem;
+  }
   .hero .portrait {
+    position: relative;
     height: auto;
     right: auto;
-    bottom: -20px;
-    width: min(84%, 360px);
+    bottom: 0;
+    width: min(86%, 340px);
+    aspect-ratio: 1 / 1;
+    margin: 22px auto 0;
   }
   .hero-sun {
     left: 50%;
     right: auto;
     top: auto;
-    bottom: 6%;
+    bottom: 18px;
     transform: translateX(-50%);
-    width: 280px;
+    width: min(74vw, 290px);
   }
   .hero:after {
-    background: url('/foto/jateng-hero.webp') center bottom / 120% auto no-repeat;
-    mask-image: linear-gradient(to top, #000 0%, #000 38%, transparent 72%);
+    background: url('/foto/jateng-hero.webp') center bottom / 148% auto no-repeat;
+    opacity: 0.92;
+    mask-image: linear-gradient(to top, #000 0%, #000 44%, transparent 74%);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 44%, transparent 74%);
+  }
+  .about-spotlight-body,
+  .about-spotlight-side {
+    padding: 26px 22px;
+  }
+  .about-spotlight-actions {
+    gap: 14px;
   }
 }
 
