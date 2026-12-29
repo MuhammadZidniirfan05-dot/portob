@@ -18,14 +18,19 @@ class CaptionGeneratorService
         ?string $category = null,
         ?string $summary = null,
         ?string $content = null,
+        ?string $articleUrl = null,
     ): array {
         $apiKey = (string) config('services.gemini.api_key');
 
         if ($apiKey !== '') {
             try {
-                $aiCaption = $this->generateWithGemini($apiKey, $title, $category, $summary, $content);
+                $aiCaption = $this->generateWithGemini($apiKey, $title, $category, $summary, $content, $articleUrl);
 
                 if ($aiCaption !== '') {
+                    if (filled($articleUrl) && ! str_contains($aiCaption, $articleUrl)) {
+                        $aiCaption .= "\n\nBaca selengkapnya: {$articleUrl}";
+                    }
+
                     return [
                         'caption' => $aiCaption,
                         'source' => 'gemini',
@@ -37,7 +42,7 @@ class CaptionGeneratorService
         }
 
         return [
-            'caption' => $this->buildFallback($title, $category, $summary, $content),
+            'caption' => $this->buildFallback($title, $category, $summary, $content, $articleUrl),
             'source' => 'fallback',
         ];
     }
@@ -47,6 +52,7 @@ class CaptionGeneratorService
         ?string $category = null,
         ?string $summary = null,
         ?string $content = null,
+        ?string $articleUrl = null,
     ): string {
         $excerpt = trim((string) $summary);
 
@@ -69,6 +75,7 @@ class CaptionGeneratorService
         $parts = array_filter([
             trim($title),
             $excerpt,
+            filled($articleUrl) ? "Baca selengkapnya: {$articleUrl}" : null,
             implode(' ', array_unique($hashtags)),
         ]);
 
@@ -81,6 +88,7 @@ class CaptionGeneratorService
         ?string $category,
         ?string $summary,
         ?string $content,
+        ?string $articleUrl = null,
     ): string {
         $model = (string) config('services.gemini.model', 'gemini-2.5-flash');
         $plainContent = Str::limit(
@@ -88,13 +96,22 @@ class CaptionGeneratorService
             1500,
         );
 
+        $rules = [
+            '- Panjang 2-3 paragraf singkat.',
+            '- Sertakan ajakan interaksi singkat kepada masyarakat.',
+        ];
+
+        if (filled($articleUrl)) {
+            $rules[] = "- Sertakan tautan artikel persis seperti ini sebelum tagar: Baca selengkapnya: {$articleUrl}";
+        }
+
+        $rules[] = '- Akhiri dengan 3-5 tagar relevan termasuk #KerjaKonkrit.';
+        $rules[] = '- Kembalikan hanya teks caption tanpa pembukaan/penutup tambahan.';
+
         $prompt = implode("\n", [
             'Buatkan caption media sosial (Facebook & Instagram) berbahasa Indonesia yang informatif, hangat, dan profesional untuk program kerja berikut.',
             'Aturan:',
-            '- Panjang 2-3 paragraf singkat.',
-            '- Sertakan ajakan interaksi singkat kepada masyarakat.',
-            '- Akhiri dengan 3-5 tagar relevan termasuk #KerjaKonkrit.',
-            '- Kembalikan hanya teks caption tanpa pembukaan/penutup tambahan.',
+            ...$rules,
             '',
             "Judul: {$title}",
             'Kategori: '.($category ?: 'Program Kerja'),

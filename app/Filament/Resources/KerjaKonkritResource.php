@@ -129,11 +129,17 @@ class KerjaKonkritResource extends Resource
                                         return;
                                     }
 
+                                    $slug = trim((string) $get('slug')) ?: Str::slug($title);
+                                    $articleUrl = $slug !== ''
+                                        ? route('kerja-konkrit.show', ['slug' => $slug])
+                                        : null;
+
                                     $result = app(CaptionGeneratorService::class)->generate(
                                         $title,
                                         $get('category'),
                                         $get('summary'),
                                         $get('content'),
+                                        $articleUrl,
                                     );
 
                                     $set('social_caption', $result['caption']);
