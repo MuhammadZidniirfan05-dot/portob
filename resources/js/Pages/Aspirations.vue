@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { Info, ChevronDown, ClipboardCheck, PenLine, CheckCircle2, Send } from 'lucide-vue-next';
 import PublicLayout from '../Layouts/PublicLayout.vue';
@@ -22,6 +22,8 @@ const initialCategory = (() => {
     return props.categories[0] ?? 'Lainnya';
 })();
 
+const DRAFT_KEY = 'portob_public_aspiration_draft';
+
 const form = useForm({
     sender_name: '',
     contact: '',
@@ -30,6 +32,36 @@ const form = useForm({
     message: '',
     attachment: null,
 });
+
+onMounted(() => {
+    try {
+        const saved = localStorage.getItem(DRAFT_KEY);
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        if (parsed.sender_name) form.sender_name = parsed.sender_name;
+        if (parsed.contact) form.contact = parsed.contact;
+        if (parsed.category && props.categories.includes(parsed.category)) form.category = parsed.category;
+        if (parsed.subject) form.subject = parsed.subject;
+        if (parsed.message) form.message = parsed.message;
+    } catch {
+        localStorage.removeItem(DRAFT_KEY);
+    }
+});
+
+watch(
+    () => [form.sender_name, form.contact, form.category, form.subject, form.message],
+    ([sender_name, contact, category, subject, message]) => {
+        try {
+            if (!sender_name && !contact && !subject && !message) {
+                localStorage.removeItem(DRAFT_KEY);
+                return;
+            }
+            localStorage.setItem(DRAFT_KEY, JSON.stringify({ sender_name, contact, category, subject, message }));
+        } catch {
+            // ignore storage quota errors
+        }
+    },
+);
 
 const step = ref(flashSuccess.value ? 'done' : 'form');
 const panel = ref(null);
@@ -78,6 +110,11 @@ function submit() {
         forceFormData: true,
         preserveScroll: true,
         onSuccess: () => {
+            try {
+                localStorage.removeItem(DRAFT_KEY);
+            } catch {
+                // ignore
+            }
             form.reset('sender_name', 'contact', 'subject', 'message', 'attachment');
             if (fileInput.value) {
                 fileInput.value.value = '';
@@ -91,6 +128,11 @@ function submit() {
 }
 
 function resetAll() {
+    try {
+        localStorage.removeItem(DRAFT_KEY);
+    } catch {
+        // ignore
+    }
     form.reset('sender_name', 'contact', 'subject', 'message', 'attachment');
     form.clearErrors();
     clientErrors.value = {};
