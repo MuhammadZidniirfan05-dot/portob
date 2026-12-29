@@ -70,10 +70,11 @@ const bioSnippet = computed(() => {
             </div>
         </section>
 
-        <!-- 1. Ringkasan Tentang Saya (Leadership Spotlight) -->
+        <!-- 1. Ringkasan Tentang Saya (Executive Two-Tone Spotlight) -->
         <section class="section wrap" v-reveal>
             <div :class="['about-spotlight', 'shadow-ambient', { 'no-tracks': !(profile.track_records && profile.track_records.length) }]">
                 <div class="about-spotlight-body">
+                    <span class="about-spotlight-pill">Profil Singkat</span>
                     <h2>{{ profile.full_name }}</h2>
                     <p v-if="profile.tagline" class="about-spotlight-tagline">
                         {{ profile.tagline }}
@@ -93,18 +94,20 @@ const bioSnippet = computed(() => {
                 </div>
 
                 <div v-if="profile.track_records && profile.track_records.length" class="about-spotlight-side">
-                    <div class="about-spotlight-side-label">Rekam Jejak</div>
-                    <div class="about-spotlight-tracks">
-                        <div
+                    <div class="about-spotlight-side-head">
+                        <span>Rekam Jejak</span>
+                        <i aria-hidden="true"></i>
+                    </div>
+                    <ol class="about-spotlight-timeline">
+                        <li
                             v-for="(track, idx) in profile.track_records.slice(0, 3)"
                             :key="idx"
-                            class="about-spotlight-track"
                         >
-                            <span>{{ track.period }}</span>
+                            <span class="about-track-period">{{ track.period }}</span>
                             <strong>{{ track.title }}</strong>
                             <p v-if="track.description">{{ track.description }}</p>
-                        </div>
-                    </div>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </section>
