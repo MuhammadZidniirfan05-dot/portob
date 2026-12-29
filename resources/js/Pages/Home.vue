@@ -72,32 +72,13 @@ const bioSnippet = computed(() => {
 
         <!-- 1. Ringkasan Tentang Saya (Leadership Spotlight) -->
         <section class="section wrap" v-reveal>
-            <div class="about-spotlight shadow-ambient">
-                <div class="about-spotlight-photo">
-                    <img
-                        :src="profile.profile_photo_url || profile.hero_image_url || '/foto/formal.webp'"
-                        :alt="profile.full_name"
-                        loading="lazy"
-                    />
-                </div>
-
+            <div :class="['about-spotlight', 'shadow-ambient', { 'no-tracks': !(profile.track_records && profile.track_records.length) }]">
                 <div class="about-spotlight-body">
                     <h2>{{ profile.full_name }}</h2>
                     <p v-if="profile.tagline" class="about-spotlight-tagline">
                         {{ profile.tagline }}
                     </p>
                     <p class="about-spotlight-bio">{{ bioSnippet }}</p>
-
-                    <div v-if="profile.track_records && profile.track_records.length" class="about-spotlight-tracks">
-                        <div
-                            v-for="(track, idx) in profile.track_records.slice(0, 2)"
-                            :key="idx"
-                            class="about-spotlight-track"
-                        >
-                            <span>{{ track.period }}</span>
-                            <strong>{{ track.title }}</strong>
-                        </div>
-                    </div>
 
                     <div class="about-spotlight-actions">
                         <Link href="/tentang-saya" class="btn btn-pill-navy">
@@ -108,6 +89,21 @@ const bioSnippet = computed(() => {
                             Sampaikan Aspirasi
                             <ArrowRight />
                         </Link>
+                    </div>
+                </div>
+
+                <div v-if="profile.track_records && profile.track_records.length" class="about-spotlight-side">
+                    <div class="about-spotlight-side-label">Rekam Jejak</div>
+                    <div class="about-spotlight-tracks">
+                        <div
+                            v-for="(track, idx) in profile.track_records.slice(0, 3)"
+                            :key="idx"
+                            class="about-spotlight-track"
+                        >
+                            <span>{{ track.period }}</span>
+                            <strong>{{ track.title }}</strong>
+                            <p v-if="track.description">{{ track.description }}</p>
+                        </div>
                     </div>
                 </div>
             </div>
