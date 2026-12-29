@@ -414,7 +414,13 @@ em,
 }
 
 .hero p {
-  color: #3d4a5e;
+  margin-top: 16px;
+  max-width: 460px;
+  color: #163056;
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.72;
+  text-shadow: 0 1px 14px rgba(235, 243, 253, 0.96);
 }
 
 .hero .portrait {
