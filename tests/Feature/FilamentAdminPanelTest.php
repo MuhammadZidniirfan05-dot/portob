@@ -66,6 +66,7 @@ class FilamentAdminPanelTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)->get('/admin')->assertOk();
+        $this->actingAs($user)->get('/admin/profile')->assertOk();
         $this->actingAs($user)->get('/admin/manage-profile')->assertOk();
         $this->actingAs($user)->get('/admin/kerja-konkrits')->assertOk();
         $this->actingAs($user)->get('/admin/gagasans')->assertOk();
