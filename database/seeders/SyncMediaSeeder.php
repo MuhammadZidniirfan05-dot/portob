@@ -17,8 +17,11 @@ class SyncMediaSeeder extends Seeder
 
         Profile::query()
             ->where('id', 1)
-            ->whereNull('profile_photo_path')
-            ->update(['profile_photo_path' => 'profiles/bambang-supradono-profile.webp']);
+            ->where(function ($query): void {
+                $query->whereNull('profile_photo_path')
+                    ->orWhere('profile_photo_path', 'profiles/bambang-supradono-profile.webp');
+            })
+            ->update(['profile_photo_path' => 'profiles/bambang-supradono-hero.webp']);
 
         $testimonialPhotos = [
             'Budi Santoso' => 'testimonials/budi-santoso.webp',
