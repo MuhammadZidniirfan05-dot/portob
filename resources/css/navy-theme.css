@@ -527,6 +527,7 @@ em,
    ========================================================================== */
 .page-header {
   position: relative;
+  padding: 112px 0 32px;
   background: linear-gradient(125deg, #e7f1fd 0%, #c8dff8 100%);
   color: #0a2558;
   border-bottom: 1px solid rgba(29, 78, 137, 0.2);
@@ -539,7 +540,7 @@ em,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url('/foto/jateng-hero.webp') right bottom / min(66%, 920px) auto no-repeat;
+  background: url('/foto/jateng-hero.webp') right bottom / min(56%, 720px) auto no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.84;
   filter: contrast(1.1) saturate(1.06);
@@ -569,15 +570,21 @@ em,
 }
 
 .page-header p {
-  margin-top: 16px;
+  margin-top: 10px;
   max-width: 500px;
   padding: 2px 0 2px 16px;
   border-left: 3px solid #b59461;
   color: #1a335a;
-  font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+  font-size: clamp(0.96rem, 1.3vw, 1.05rem);
   font-weight: 500;
-  line-height: 1.72;
+  line-height: 1.65;
   text-shadow: 0 1px 14px rgba(235, 243, 253, 0.95);
+}
+
+@media (max-width: 760px) {
+  .page-header {
+    padding: 92px 0 26px;
+  }
 }
 
 /* Badges & Cards */
