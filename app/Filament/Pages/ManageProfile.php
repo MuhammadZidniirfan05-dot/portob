@@ -38,10 +38,8 @@ class ManageProfile extends Page
 
     public function mount(): void
     {
-        $profile = Profile::query()->firstOrCreate(
-            ['id' => 1],
-            ['full_name' => 'Bambang Supradono'],
-        );
+        $profile = Profile::query()->first()
+            ?? Profile::query()->create(['full_name' => 'Bambang Supradono']);
 
         $this->form->fill($profile->only([
             'full_name',
@@ -179,10 +177,8 @@ class ManageProfile extends Page
     {
         $state = $this->form->getState();
 
-        $profile = Profile::query()->firstOrCreate(
-            ['id' => 1],
-            ['full_name' => $state['full_name'] ?? 'Bambang Supradono'],
-        );
+        $profile = Profile::query()->first()
+            ?? Profile::query()->create(['full_name' => $state['full_name'] ?? 'Bambang Supradono']);
 
         $profile->update($state);
 
