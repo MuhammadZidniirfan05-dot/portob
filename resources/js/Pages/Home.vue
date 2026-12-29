@@ -15,6 +15,7 @@ import PublicLayout from '../Layouts/PublicLayout.vue';
 import WorkGrid from '../Components/WorkGrid.vue';
 import Agenda from '../Components/Agenda.vue';
 import Voices from '../Components/Voices.vue';
+import AnsweredAspirations from '../Components/AnsweredAspirations.vue';
 
 const props = defineProps({
     profile: { type: Object, required: true },
@@ -22,6 +23,7 @@ const props = defineProps({
     latestGagasan: { type: Array, default: () => [] },
     upcomingSchedules: { type: Array, default: () => [] },
     testimonials: { type: Array, default: () => [] },
+    answeredAspirations: { type: Array, default: () => [] },
 });
 
 const bioSnippet = computed(() => {
@@ -240,7 +242,25 @@ const bioSnippet = computed(() => {
             </div>
         </section>
 
-        <!-- 6. Ringkasan Aspirasi -->
+        <!-- 6. Aspirasi Terjawab -->
+        <section v-if="answeredAspirations.length" class="section wrap" v-reveal>
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">Aspirasi Terjawab</div>
+                    <h2>Aspirasi &amp; <em>Tanggapan</em></h2>
+                </div>
+                <Link class="btn secondary small" href="/aspirasi#aspirasi-terjawab">
+                    <MessagesSquare />
+                    Lihat Semua
+                </Link>
+            </div>
+            <AnsweredAspirations
+                :items="answeredAspirations"
+                :responder-name="profile.full_name || 'Bambang Supradono'"
+            />
+        </section>
+
+        <!-- 7. Callout Aspirasi -->
         <section class="wrap callout" style="margin-top: 24px;" v-reveal>
             <div class="callout-copy">
                 <h2>

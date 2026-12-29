@@ -137,4 +137,38 @@ class PublicPagesTest extends TestCase
 
         $this->post('/aspirasi', $payload)->assertStatus(429);
     }
+
+    public function test_answered_aspirations_appear_on_home_and_aspirations_page_without_contact(): void
+    {
+        Aspiration::query()->create([
+            'sender_name' => 'Warga Terjawab',
+            'contact' => '0812-RAHASIA-999',
+            'category' => 'Ekonomi & UMKM',
+            'subject' => 'Pelatihan Kemasan UMKM',
+            'message' => 'Mohon diadakan pelatihan desain kemasan produk lokal.',
+            'status' => Aspiration::STATUS_RESOLVED,
+            'admin_notes' => 'Terima kasih, pelatihan kemasan telah dijadwalkan bulan depan.',
+        ]);
+
+        Aspiration::query()->create([
+            'sender_name' => 'Warga Belum Dijawab',
+            'contact' => '0813-RAHASIA-888',
+            'category' => 'Infrastruktur',
+            'subject' => 'Masih Menunggu',
+            'message' => 'Aspirasi yang belum ditanggapi.',
+            'status' => Aspiration::STATUS_NEW,
+        ]);
+
+        $home = $this->get('/')->assertOk();
+        $home->assertSee('Pelatihan Kemasan UMKM');
+        $home->assertSee('Terima kasih, pelatihan kemasan telah dijadwalkan bulan depan.');
+        $home->assertDontSee('0812-RAHASIA-999');
+        $home->assertDontSee('Masih Menunggu');
+
+        $aspirations = $this->get('/aspirasi')->assertOk();
+        $aspirations->assertSee('Pelatihan Kemasan UMKM');
+        $aspirations->assertSee('Terima kasih, pelatihan kemasan telah dijadwalkan bulan depan.');
+        $aspirations->assertDontSee('0812-RAHASIA-999');
+        $aspirations->assertDontSee('Masih Menunggu');
+    }
 }

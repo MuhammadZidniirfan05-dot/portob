@@ -23,8 +23,23 @@ class AspirationController extends Controller
 
     public function create(): Response
     {
+        $answeredAspirations = Aspiration::query()
+            ->answered()
+            ->limit(12)
+            ->get()
+            ->map(fn (Aspiration $item): array => [
+                'id' => $item->id,
+                'sender_name' => $item->sender_name,
+                'category' => $item->category,
+                'subject' => $item->subject,
+                'message' => $item->message,
+                'response' => $item->admin_notes,
+                'responded_at' => $item->updated_at?->translatedFormat('d F Y'),
+            ]);
+
         return Inertia::render('Aspirations', [
             'categories' => self::CATEGORIES,
+            'answeredAspirations' => $answeredAspirations,
         ]);
     }
 

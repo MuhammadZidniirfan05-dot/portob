@@ -4,12 +4,15 @@ import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { Info, ChevronDown, ClipboardCheck, PenLine, CheckCircle2, Send } from 'lucide-vue-next';
 import PublicLayout from '../Layouts/PublicLayout.vue';
 import PageHeader from '../Components/PageHeader.vue';
+import AnsweredAspirations from '../Components/AnsweredAspirations.vue';
 
 const props = defineProps({
     categories: { type: Array, default: () => [] },
+    answeredAspirations: { type: Array, default: () => [] },
 });
 
 const page = usePage();
+const siteProfile = computed(() => page.props.siteProfile ?? {});
 const flashSuccess = computed(() => page.props.flash?.success);
 
 const initialCategory = (() => {
@@ -292,6 +295,21 @@ function fieldError(key) {
                         </button>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="aspirasi-terjawab" class="section mist" v-reveal>
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Transparansi Tindak Lanjut</div>
+                        <h2>Aspirasi <em>Terjawab</em></h2>
+                    </div>
+                </div>
+                <AnsweredAspirations
+                    :items="answeredAspirations"
+                    :responder-name="siteProfile.full_name || 'Bambang Supradono'"
+                />
             </div>
         </section>
     </PublicLayout>

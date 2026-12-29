@@ -103,7 +103,8 @@ class AspirationResource extends Resource
                         ])
                         ->required(),
                     Textarea::make('admin_notes')
-                        ->label('Catatan Admin')
+                        ->label('Tanggapan / Catatan Admin')
+                        ->helperText('Jika status diatur ke "Selesai" dan kolom ini diisi, aspirasi beserta tanggapannya akan tampil otomatis di Beranda dan bawah form Aspirasi (kontak pengirim tetap dirahasiakan).')
                         ->rows(4)
                         ->columnSpanFull(),
                 ]),

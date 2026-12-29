@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Aspiration;
 use App\Models\Gagasan;
 use App\Models\KerjaKonkrit;
 use App\Models\Profile;
@@ -44,12 +45,27 @@ class PublicPageController extends Controller
             ->get()
             ->map(fn (Gagasan $item): array => $this->formatGagasanCard($item));
 
+        $answeredAspirations = Aspiration::query()
+            ->answered()
+            ->limit(3)
+            ->get()
+            ->map(fn (Aspiration $item): array => [
+                'id' => $item->id,
+                'sender_name' => $item->sender_name,
+                'category' => $item->category,
+                'subject' => $item->subject,
+                'message' => $item->message,
+                'response' => $item->admin_notes,
+                'responded_at' => $item->updated_at?->translatedFormat('d F Y'),
+            ]);
+
         return Inertia::render('Home', [
             'profile' => $this->formatProfile($profile),
             'highlights' => $highlights,
             'latestGagasan' => $latestGagasan,
             'upcomingSchedules' => $upcomingSchedules,
             'testimonials' => $testimonials,
+            'answeredAspirations' => $answeredAspirations,
         ]);
     }
 

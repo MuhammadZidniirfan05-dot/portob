@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -25,4 +26,17 @@ class Aspiration extends Model
         'status',
         'admin_notes',
     ];
+
+    /**
+     * @param  Builder<Aspiration>  $query
+     * @return Builder<Aspiration>
+     */
+    public function scopeAnswered(Builder $query): Builder
+    {
+        return $query
+            ->where('status', self::STATUS_RESOLVED)
+            ->whereNotNull('admin_notes')
+            ->where('admin_notes', '!=', '')
+            ->latest('updated_at');
+    }
 }
