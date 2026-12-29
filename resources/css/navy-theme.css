@@ -363,7 +363,7 @@ em,
 
 .hero-sun {
   position: absolute;
-  right: 11%;
+  right: 8%;
   top: 14%;
   width: clamp(290px, 31vw, 440px);
   aspect-ratio: 1;
@@ -422,7 +422,7 @@ em,
   width: auto;
   aspect-ratio: 1 / 1;
   bottom: -4%;
-  right: 3%;
+  right: 0%;
   z-index: 2;
   display: flex;
   align-items: flex-end;
@@ -441,10 +441,10 @@ em,
 @media (max-width: 1100px) {
   .hero .portrait {
     height: 86%;
-    right: 1%;
+    right: -2%;
   }
   .hero-sun {
-    right: 6%;
+    right: 3.5%;
   }
 }
 
