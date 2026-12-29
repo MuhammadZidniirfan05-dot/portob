@@ -47,7 +47,7 @@ class PublicPageController extends Controller
 
         $answeredAspirations = Aspiration::query()
             ->answered()
-            ->limit(3)
+            ->limit(6)
             ->get()
             ->map(fn (Aspiration $item): array => [
                 'id' => $item->id,

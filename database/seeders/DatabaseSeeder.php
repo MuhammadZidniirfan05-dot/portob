@@ -161,7 +161,7 @@ class DatabaseSeeder extends Seeder
             Aspiration::query()->create([
                 'sender_name' => 'Ahmad Fauzi',
                 'contact' => '0813-1234-5678',
-                'category' => 'Infrastruktur',
+                'category' => 'Lainnya',
                 'subject' => 'Usulan Penambahan Lampu Jalan di Gang Melati',
                 'message' => 'Mohon dapat dibantu penambahan 2 titik lampu penerangan jalan di area Gang Melati karena cukup gelap pada malam hari.',
                 'status' => Aspiration::STATUS_NEW,

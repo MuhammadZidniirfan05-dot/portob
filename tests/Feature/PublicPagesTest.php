@@ -92,9 +92,9 @@ class PublicPagesTest extends TestCase
         $response = $this->post('/aspirasi', [
             'sender_name' => 'Rina Kartika',
             'contact' => '0812-3456-7890',
-            'category' => 'Infrastruktur',
-            'subject' => 'Perbaikan Jalan RT 03',
-            'message' => 'Mohon perbaikan jalan berlubang di depan balai RT 03.',
+            'category' => 'UMKM',
+            'subject' => 'Perbaikan Akses Sentra UMKM',
+            'message' => 'Mohon perbaikan jalan menuju sentra UMKM RT 03.',
             'attachment' => $validFile,
         ]);
 
@@ -114,7 +114,7 @@ class PublicPagesTest extends TestCase
         $this->post('/aspirasi', [
             'sender_name' => 'Rina Kartika',
             'contact' => '0812-3456-7890',
-            'category' => 'Infrastruktur',
+            'category' => 'UMKM',
             'subject' => 'Uji File Terlarang',
             'message' => 'Pesan panjang minimal sepuluh karakter.',
             'attachment' => $badFile,
@@ -143,7 +143,7 @@ class PublicPagesTest extends TestCase
         Aspiration::query()->create([
             'sender_name' => 'Warga Terjawab',
             'contact' => '0812-RAHASIA-999',
-            'category' => 'Ekonomi & UMKM',
+            'category' => 'UMKM',
             'subject' => 'Pelatihan Kemasan UMKM',
             'message' => 'Mohon diadakan pelatihan desain kemasan produk lokal.',
             'status' => Aspiration::STATUS_RESOLVED,
@@ -153,7 +153,7 @@ class PublicPagesTest extends TestCase
         Aspiration::query()->create([
             'sender_name' => 'Warga Belum Dijawab',
             'contact' => '0813-RAHASIA-888',
-            'category' => 'Infrastruktur',
+            'category' => 'Pariwisata',
             'subject' => 'Masih Menunggu',
             'message' => 'Aspirasi yang belum ditanggapi.',
             'status' => Aspiration::STATUS_NEW,

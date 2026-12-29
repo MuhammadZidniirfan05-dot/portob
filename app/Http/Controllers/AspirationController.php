@@ -12,12 +12,17 @@ class AspirationController extends Controller
 {
     /** @var array<int, string> */
     public const CATEGORIES = [
-        'Infrastruktur',
+        'UMKM',
+        'Pariwisata',
+        'Ekonomi Kreatif',
+        'Perindustrian',
+        'Startup',
+        'Teknologi',
+        'Investasi',
         'Pendidikan',
-        'Kesehatan',
-        'Ekonomi & UMKM',
-        'Pelayanan Publik',
-        'Lingkungan',
+        'Desa Wisata',
+        'Pertanian',
+        'Seni dan Budaya',
         'Lainnya',
     ];
 
@@ -25,7 +30,7 @@ class AspirationController extends Controller
     {
         $answeredAspirations = Aspiration::query()
             ->answered()
-            ->limit(12)
+            ->limit(50)
             ->get()
             ->map(fn (Aspiration $item): array => [
                 'id' => $item->id,
