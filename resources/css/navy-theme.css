@@ -399,12 +399,22 @@ em,
 
 .hero .portrait {
   height: 92%;
+  width: auto;
+  aspect-ratio: 1 / 1;
   bottom: -4%;
-  right: 4%;
+  right: 3%;
   z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 .hero .portrait img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
   filter: drop-shadow(0 14px 28px rgba(6, 36, 66, 0.16));
 }
 

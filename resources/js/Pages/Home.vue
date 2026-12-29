@@ -65,8 +65,6 @@ const bioSnippet = computed(() => {
                         :src="profile.hero_image_url || profile.profile_photo_url || '/foto/formal.webp'"
                         :alt="profile.full_name"
                         fetchpriority="high"
-                        width="1122"
-                        height="1402"
                     />
                 </div>
             </div>
