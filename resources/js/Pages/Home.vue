@@ -112,17 +112,17 @@ const bioSnippet = computed(() => {
             </div>
         </section>
 
-        <!-- 2. Ringkasan Testimoni -->
+        <!-- 2. Ringkasan Suara Warga -->
         <section class="section mist" v-reveal>
             <div class="wrap">
                 <div class="section-head">
                     <div>
-                        <div class="eyebrow">Testimoni</div>
+                        <div class="eyebrow">Suara Warga</div>
                         <h2>Suara <em>Warga</em></h2>
                     </div>
                     <Link class="btn secondary small" href="/testimoni">
                         <MessageCircle />
-                        Semua Testimoni
+                        Semua Suara Warga
                     </Link>
                 </div>
                 <Voices :testimonials="testimonials" compact />

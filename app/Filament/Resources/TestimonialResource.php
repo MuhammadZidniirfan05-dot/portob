@@ -33,11 +33,11 @@ class TestimonialResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleBottomCenterText;
 
-    protected static ?string $navigationLabel = 'Testimoni';
+    protected static ?string $navigationLabel = 'Suara Warga';
 
-    protected static ?string $modelLabel = 'Testimoni';
+    protected static ?string $modelLabel = 'Suara Warga';
 
-    protected static ?string $pluralModelLabel = 'Testimoni';
+    protected static ?string $pluralModelLabel = 'Suara Warga';
 
     protected static string|UnitEnum|null $navigationGroup = 'Konten Website';
 
@@ -46,7 +46,7 @@ class TestimonialResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Detail Testimoni')
+            Section::make('Detail Suara Warga')
                 ->schema([
                     Grid::make(2)->schema([
                         TextInput::make('name')

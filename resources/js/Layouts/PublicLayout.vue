@@ -13,7 +13,7 @@ const currentUrl = computed(() => page.url ?? '/');
 const links = [
     ['/', 'Beranda'],
     ['/tentang-saya', 'Tentang Saya'],
-    ['/testimoni', 'Testimoni'],
+    ['/testimoni', 'Suara Warga'],
     ['/kerja-konkrit', 'Kerja Konkrit'],
     ['/jadwal-kegiatan', 'Jadwal Kegiatan'],
 ];

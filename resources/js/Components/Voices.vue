@@ -74,6 +74,6 @@ function initials(name) {
     </div>
 
     <div v-else class="empty">
-        <p>Belum ada testimoni yang dipublikasikan.</p>
+        <p>Belum ada suara warga yang dipublikasikan.</p>
     </div>
 </template>

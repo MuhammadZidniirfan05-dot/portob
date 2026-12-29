@@ -10,11 +10,11 @@ defineProps({
 </script>
 
 <template>
-    <Head title="Testimoni" />
+    <Head title="Suara Warga" />
     <PublicLayout>
         <PageHeader
             tag="Suara Masyarakat"
-            title="Testimoni"
+            title="Suara"
             accent="Warga"
             subtitle="Kutipan dukungan dan ulasan langsung dari masyarakat serta mitra program kerja."
         />
