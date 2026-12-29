@@ -603,6 +603,24 @@ em,
   color: #062442;
 }
 
+.event .badge.Mendatang {
+  background: #e6f0fd;
+  border: 1px solid #b8d3f6;
+  color: #0a3b7c;
+}
+
+.event .badge.Selesai {
+  background: #e6f6ee;
+  border: 1px solid #b2e2c8;
+  color: #166534;
+}
+
+.event .badge.Dibatalkan {
+  background: #fdecec;
+  border: 1px solid #f5bcbc;
+  color: #991b1b;
+}
+
 .quote-icon {
   fill: #e8dcc6;
   color: #e8dcc6;
