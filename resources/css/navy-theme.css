@@ -1091,30 +1091,51 @@ em,
 }
 
 /* ==========================================================================
-   Answered Aspirations & Official Responses
+   Answered Aspirations & Collapsible Official Responses
    ========================================================================== */
 .answered-aspirations-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin-top: 22px;
+  align-items: start;
 }
 
 .aspiration-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 24px;
   border-radius: 22px;
-  background: #ffffff;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(181, 148, 97, 0.09), transparent 46%),
+    linear-gradient(165deg, #ffffff 0%, #f6faff 100%);
   border: 1px solid #c6dcf4;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.aspiration-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #0a2558 0%, #24579b 60%, #c6a266 100%);
+  opacity: 0.85;
 }
 
 .aspiration-card:hover {
   transform: translateY(-3px);
   border-color: #b59461;
   box-shadow: 0 22px 44px -14px rgba(10, 37, 88, 0.2);
+}
+
+.aspiration-card.is-open {
+  border-color: #9e7e4c;
+  box-shadow: 0 24px 48px -16px rgba(10, 37, 88, 0.24);
 }
 
 .aspiration-card-top {
@@ -1128,9 +1149,10 @@ em,
 .aspiration-cat {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: #e9f2fc;
+  border: 1px solid #cde0f6;
   color: #0a2558;
   font-size: 0.74rem;
   font-weight: 700;
@@ -1141,9 +1163,10 @@ em,
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   background: #e7f6ee;
+  border: 1px solid #bde5cf;
   color: #166534;
   font-size: 0.74rem;
   font-weight: 700;
@@ -1155,68 +1178,188 @@ em,
 }
 
 .aspiration-question h3 {
-  font-size: 1.06rem;
+  font-size: 1.08rem;
   line-height: 1.38;
   color: #0a2558;
 }
 
 .aspiration-msg {
-  margin-top: 8px;
+  margin-top: 10px;
   font-size: 0.92rem;
-  line-height: 1.65;
+  line-height: 1.68;
   color: #3a4f70;
 }
 
 .aspiration-sender {
-  margin-top: 12px;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed #d5e4f5;
+}
+
+.aspiration-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f3e8d2 0%, #e1cb9e 100%);
+  border: 1px solid #d4b882;
+  color: #0a2558;
+  font: 800 0.78rem/1 var(--font-display);
+}
+
+.aspiration-sender-info {
+  min-width: 0;
+}
+
+.aspiration-sender-info strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0a2558;
+  line-height: 1.25;
+}
+
+.aspiration-sender-info small {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
   color: #6b7f9c;
 }
 
-.aspiration-sender svg {
-  width: 14px;
-  height: 14px;
+.aspiration-sender-info small svg {
+  width: 13px;
+  height: 13px;
   color: #9e7e4c;
 }
 
-.aspiration-dot {
-  opacity: 0.6;
+.aspiration-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aspiration-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 1px solid #c3daf5;
+  background: linear-gradient(120deg, #edf4fe 0%, #e2eefc 100%);
+  color: #0a2558;
+  font: 700 0.86rem/1.2 var(--font-display);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.aspiration-toggle:hover {
+  background: linear-gradient(110deg, #0a2558 0%, #163f78 100%);
+  border-color: #0a2558;
+  color: #ffffff;
+}
+
+.aspiration-card.is-open .aspiration-toggle {
+  background: linear-gradient(110deg, #0a2558 0%, #163f78 100%);
+  border-color: #0a2558;
+  color: #ffffff;
+}
+
+.aspiration-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aspiration-toggle-label svg {
+  width: 16px;
+  height: 16px;
+  color: #b59461;
+}
+
+.aspiration-card.is-open .aspiration-toggle-label svg,
+.aspiration-toggle:hover .aspiration-toggle-label svg {
+  color: #e4c68c;
+}
+
+.aspiration-chevron {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.25s ease;
+}
+
+.aspiration-card.is-open .aspiration-chevron {
+  transform: rotate(180deg);
 }
 
 .aspiration-reply {
-  margin-top: auto;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #f3f8fe 0%, #e7f1fd 100%);
-  border-left: 3.5px solid #b59461;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #0a2558 0%, #143a73 100%);
+  color: #eef5ff;
+  border: 1px solid rgba(223, 190, 132, 0.32);
+  box-shadow: 0 14px 30px -14px rgba(10, 37, 88, 0.45);
+  animation: aspirationReplyIn 0.22s ease-out;
+}
+
+@keyframes aspirationReplyIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .aspiration-reply-head {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font: 750 0.78rem/1.3 var(--font-display);
-  letter-spacing: 0.02em;
-  color: #8c6e42;
-  margin-bottom: 6px;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.aspiration-reply-head svg {
-  width: 15px;
-  height: 15px;
-  color: #b59461;
+.aspiration-reply-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 4px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.aspiration-reply-tag {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e4c68c;
+}
+
+.aspiration-reply-head strong {
+  display: block;
+  font: 700 0.88rem/1.25 var(--font-display);
+  color: #ffffff;
 }
 
 .aspiration-reply p {
   margin: 0;
   font-size: 0.9rem;
-  line-height: 1.62;
-  color: #142c54;
+  line-height: 1.66;
+  color: #d9e8fa;
 }
 
 @media (max-width: 980px) {

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { CheckCircle2, MessageSquareQuote, CornerDownRight, CalendarDays } from 'lucide-vue-next';
+import { CheckCircle2, ChevronDown, CalendarDays, MessageSquareText } from 'lucide-vue-next';
 
 const props = defineProps({
     items: { type: Array, default: () => [] },
@@ -8,6 +8,7 @@ const props = defineProps({
 });
 
 const selectedCategory = ref('Semua');
+const openIds = ref({});
 
 const availableCategories = computed(() => {
     const seen = new Set();
@@ -26,6 +27,22 @@ const filteredItems = computed(() => {
     }
     return props.items.filter((item) => (item.category || '').trim() === selectedCategory.value);
 });
+
+function toggleResponse(id) {
+    openIds.value = {
+        ...openIds.value,
+        [id]: !openIds.value[id],
+    };
+}
+
+function initials(name) {
+    return (name || 'W')
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase() ?? '')
+        .join('');
+}
 </script>
 
 <template>
@@ -50,7 +67,11 @@ const filteredItems = computed(() => {
         </div>
 
         <div class="answered-aspirations-grid">
-            <article v-for="item in filteredItems" :key="item.id" class="card aspiration-card shadow-ambient">
+            <article
+                v-for="item in filteredItems"
+                :key="item.id"
+                :class="['card', 'aspiration-card', 'shadow-ambient', { 'is-open': !!openIds[item.id] }]"
+            >
                 <div class="aspiration-card-top">
                     <span class="aspiration-cat">{{ item.category || 'Aspirasi' }}</span>
                     <span class="aspiration-status">
@@ -61,24 +82,44 @@ const filteredItems = computed(() => {
 
                 <div class="aspiration-question">
                     <h3>{{ item.subject }}</h3>
-                    <p class="aspiration-msg">{{ item.message }}</p>
-                    <div class="aspiration-sender">
-                        <MessageSquareQuote />
-                        <span>{{ item.sender_name }}</span>
-                        <template v-if="item.responded_at">
-                            <span class="aspiration-dot">&middot;</span>
+                    <p class="aspiration-msg">&ldquo;{{ item.message }}&rdquo;</p>
+                </div>
+
+                <div class="aspiration-sender">
+                    <span class="aspiration-avatar" aria-hidden="true">{{ initials(item.sender_name) }}</span>
+                    <div class="aspiration-sender-info">
+                        <strong>{{ item.sender_name }}</strong>
+                        <small v-if="item.responded_at">
                             <CalendarDays />
-                            <span>{{ item.responded_at }}</span>
-                        </template>
+                            {{ item.responded_at }}
+                        </small>
                     </div>
                 </div>
 
-                <div class="aspiration-reply">
-                    <div class="aspiration-reply-head">
-                        <CornerDownRight />
-                        <span>Tanggapan {{ responderName }}</span>
+                <div class="aspiration-footer">
+                    <button
+                        type="button"
+                        class="aspiration-toggle"
+                        :aria-expanded="!!openIds[item.id]"
+                        @click="toggleResponse(item.id)"
+                    >
+                        <span class="aspiration-toggle-label">
+                            <MessageSquareText />
+                            {{ openIds[item.id] ? 'Tutup Tanggapan' : 'Lihat Tanggapan' }}
+                        </span>
+                        <ChevronDown class="aspiration-chevron" />
+                    </button>
+
+                    <div v-if="openIds[item.id]" class="aspiration-reply">
+                        <div class="aspiration-reply-head">
+                            <img src="/logo-bs.webp" alt="" class="aspiration-reply-logo" />
+                            <div>
+                                <span class="aspiration-reply-tag">Tanggapan Resmi</span>
+                                <strong>{{ responderName }}</strong>
+                            </div>
+                        </div>
+                        <p>{{ item.response }}</p>
                     </div>
-                    <p>{{ item.response }}</p>
                 </div>
             </article>
         </div>
