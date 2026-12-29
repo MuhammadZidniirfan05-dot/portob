@@ -30,12 +30,10 @@ const filteredItems = computed(() => {
 
 <template>
     <div v-if="items.length">
-        <div v-if="availableCategories.length" class="filters" role="tablist" aria-label="Filter bidang aspirasi">
+        <div v-if="availableCategories.length" class="chips" role="group" aria-label="Filter bidang aspirasi">
             <button
                 type="button"
-                role="tab"
-                :aria-selected="selectedCategory === 'Semua'"
-                :class="{ active: selectedCategory === 'Semua' }"
+                :aria-pressed="selectedCategory === 'Semua'"
                 @click="selectedCategory = 'Semua'"
             >
                 Semua
@@ -44,9 +42,7 @@ const filteredItems = computed(() => {
                 v-for="cat in availableCategories"
                 :key="cat"
                 type="button"
-                role="tab"
-                :aria-selected="selectedCategory === cat"
-                :class="{ active: selectedCategory === cat }"
+                :aria-pressed="selectedCategory === cat"
                 @click="selectedCategory = cat"
             >
                 {{ cat }}
