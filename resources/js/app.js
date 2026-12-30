@@ -24,10 +24,15 @@ createInertiaApp({
                 ) {
                     return;
                 }
-                element.classList.add('reveal');
+                element.classList.add('reveal', 'reveal-hidden');
                 element._observer = new IntersectionObserver(
-                    ([entry]) => element.classList.toggle('reveal-hidden', !entry.isIntersecting),
-                    { rootMargin: '15px' },
+                    ([entry]) => {
+                        element.classList.toggle('reveal-hidden', !entry.isIntersecting);
+                    },
+                    {
+                        threshold: 0.08,
+                        rootMargin: '-32px 0px -32px 0px',
+                    },
                 );
                 element._observer.observe(element);
             },

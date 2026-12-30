@@ -40,7 +40,7 @@ const bioSnippet = computed(() => {
     <PublicLayout>
         <!-- Hero -->
         <section class="hero bg-micro-grid">
-            <div class="wrap hero-inner">
+            <div class="wrap hero-inner" v-reveal>
                 <div class="hero-copy hero-enter">
                     <h1>{{ profile.full_name }}</h1>
                     <div class="tagline font-editorial-italic">
