@@ -27,11 +27,18 @@ createInertiaApp({
                 element.classList.add('reveal', 'reveal-hidden');
                 element._observer = new IntersectionObserver(
                     ([entry]) => {
-                        element.classList.toggle('reveal-hidden', !entry.isIntersecting);
+                        if (entry.isIntersecting) {
+                            element.classList.remove('reveal-hidden', 'reveal-above', 'reveal-below');
+                        } else {
+                            element.classList.add('reveal-hidden');
+                            const isAbove = entry.boundingClientRect.top < 0;
+                            element.classList.toggle('reveal-above', isAbove);
+                            element.classList.toggle('reveal-below', !isAbove);
+                        }
                     },
                     {
-                        threshold: 0.08,
-                        rootMargin: '-32px 0px -32px 0px',
+                        threshold: 0.04,
+                        rootMargin: '-10% 0px -12% 0px',
                     },
                 );
                 element._observer.observe(element);

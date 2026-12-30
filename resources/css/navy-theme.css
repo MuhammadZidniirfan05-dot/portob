@@ -444,19 +444,58 @@ em,
   filter: drop-shadow(0 14px 28px rgba(6, 36, 66, 0.16));
 }
 
-/* Smooth Fade-In / Fade-Out Scroll & Hero Entrance Animations */
+/* Smooth Cinematic Fade-In / Fade-Out Scroll & Hero Entrance Animations */
 .reveal {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
 }
 
 .reveal.reveal-hidden {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.985);
+  transform: translate3d(0, 46px, 0) scale(0.965);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.reveal.reveal-hidden.reveal-above {
+  transform: translate3d(0, -34px, 0) scale(0.97);
+}
+
+.reveal .grid > *,
+.reveal .answered-aspirations-grid > *,
+.reveal .agenda > *,
+.reveal .about-spotlight-timeline > li {
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.reveal-hidden .grid > *,
+.reveal.reveal-hidden .answered-aspirations-grid > *,
+.reveal.reveal-hidden .agenda > *,
+.reveal.reveal-hidden .about-spotlight-timeline > li {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal:not(.reveal-hidden) .grid > *:nth-child(2),
+.reveal:not(.reveal-hidden) .answered-aspirations-grid > *:nth-child(2),
+.reveal:not(.reveal-hidden) .agenda > *:nth-child(2),
+.reveal:not(.reveal-hidden) .about-spotlight-timeline > li:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.reveal:not(.reveal-hidden) .grid > *:nth-child(3),
+.reveal:not(.reveal-hidden) .answered-aspirations-grid > *:nth-child(3),
+.reveal:not(.reveal-hidden) .agenda > *:nth-child(3),
+.reveal:not(.reveal-hidden) .about-spotlight-timeline > li:nth-child(3) {
+  transition-delay: 0.24s;
 }
 
 .hero-enter h1 {
